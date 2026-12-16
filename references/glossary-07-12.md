@@ -205,6 +205,7 @@ Each heading is the main category. Each row is Term | Used for | Description.
 ## 12 — Animation, rigging & characters
 | Term | Used for | Description |
 |---|---|---|
+| Facial Rigging | Facial control | Builds controls for facial animation. |
 | Skeletal Animation | Character movement | Deforms mesh through bone hierarchy. |
 | Rigging | Animation preparation | Builds deformation structures and controls. |
 | Armature | Skeleton | Articulated skeletal hierarchy. |

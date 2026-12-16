@@ -23,3 +23,28 @@ Preserve explicit art direction, platform and project constraints. Record eviden
 - Performance: measure bottleneck before selecting changes. Profile representative hardware; compare against baseline and visual acceptance criteria.
 - Audio, UI, animation and physics: verify middleware, runtime requirements, platform and budget before adding dependencies.
 - For current support consult official documentation, not static version assumptions. Useful starting points: https://dev.epicgames.com/documentation/ ; https://docs.unity3d.com/ ; https://docs.godotengine.org/ ; https://docs.blender.org/ ; https://learn.microsoft.com/windows/win32/direct3d12/ ; https://docs.vulkan.org/ ; https://developer.nvidia.com/ ; https://gpuopen.com/ ; https://www.khronos.org/ .
+
+## Rank after screening
+1. Remove irrelevant candidates. Distinguish a measurement, symptom, concept, diagnostic, technique and implementation. An umbra names a region. It is not a quality control.
+2. Eliminate conflicts with active hard constraints. Report incompatible requested methods with the evidence. Mark unverified platform support pending. With missing data make prerequisites explicit. Do not rank pending or unverified implementations preferred.
+3. Compare expected outcome fit and evidence for the cause, then preserved art direction, existing systems and measured budget. Break ties by complexity, maintainability, reversibility and relevant scale. Prefer the least complex adequate intervention. Explain important trade-offs without invented scores.
+4. Preferred means best supported for this scope. Compatible means feasible alternative. Conditional requires a named condition. Not recommended means feasible but a poor fit. Incompatible means a verified conflict. List required inputs, complementary methods, conflicting alternatives and rejected choices separately. Never silently substitute for a mandatory method.
+5. Use stable knowledge for fundamentals. For new terminology or version claims verify authoritative documentation for the exact target when available, record the source and rationale. Otherwise label external terms unverified and support pending. Never assign arbitrary confidence percentages.
+6. Validate against the same camera, input trace, network conditions or playtest task before and after. Define both success and what must not regress. Use the user's thresholds when available. Do not invent benchmark numbers.
+
+## Evidence by environment
+| Target | Inspect before selecting features |
+|---|---|
+| Unreal | Project and plugin descriptors, renderer settings, device profiles, scalability and per-level overrides |
+| Unity | Editor version, package manifest, active pipeline asset per quality tier and camera overrides |
+| Godot | Project settings, rendering method, per-platform overrides and environment resources |
+| Blender | Active render engine, modifiers, evaluated geometry and exported runtime result |
+| Roblox | Place settings, streaming, client quality, ownership and device measurements |
+| Custom | Backend capabilities, shader permutations, asset formats and actual runtime captures |
+
+## Relationships
+- Static lightmaps require a baking workflow. Check moving receivers separately. Contact shading complements direct shadows. Verify placement first.
+- Check local input and prediction separately from remote snapshot timing. Prediction may require reconciliation. Interpolation trades delay for smoothness.
+- Separate a geometry problem from a surface cue. Instancing can reduce submission work but cannot guarantee less pixel overdraw.
+- Compare a jump input trace with ground contact. Coyote time covers late presses, buffering covers early presses. Either may coexist with unchanged gravity.
+- For generated levels validate reachability before decoration. Reject or repair invalid seeds and replay the failing seed.

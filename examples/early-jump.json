@@ -1,0 +1,63 @@
+{
+  "version": "0.2.0",
+  "context": [
+    {
+      "fact": "Keep gravity unchanged",
+      "evidence": "User request",
+      "scope": "Player controller",
+      "kind": "constraint",
+      "status": "confirmed"
+    }
+  ],
+  "intents": [
+    {
+      "outcome": "Honor a jump pressed just before landing",
+      "scope": "Player controller",
+      "method_role": "none",
+      "resolution": "confirmed",
+      "context_status": "partial",
+      "cause": "unknown",
+      "kind": "defect",
+      "evidence": [
+        "Player trace shows a press just before landing."
+      ],
+      "preserve": [
+        "Gravity"
+      ],
+      "assumptions": [],
+      "unknowns": [
+        "Existing queue behavior"
+      ],
+      "diagnostics": [
+        "Trace button events against grounded transitions and check whether an early press expires."
+      ],
+      "recommendations": [
+        {
+          "category": "25",
+          "term": "Input Buffering",
+          "used_for": "Early inputs",
+          "description": "Queue a press until jumping becomes valid.",
+          "suitability": "preferred",
+          "rationale": "The recorded press occurs before landing. Gravity need not change.",
+          "prerequisites": [
+            "Read press time and grounded state"
+          ],
+          "tradeoffs": [
+            "A long buffer can trigger unwanted jumps."
+          ],
+          "verification": [
+            "Replay the early press and a stale press. Only the recent one should trigger."
+          ],
+          "origin": "glossary",
+          "compatibility": "verified",
+          "expected_outcome": "One jump on the first eligible landing frame.",
+          "complements": [
+            "Coyote Time"
+          ]
+        }
+      ],
+      "acceptance": "A recent press triggers one jump at landing without changing the arc."
+    }
+  ],
+  "execution_allowed": false
+}

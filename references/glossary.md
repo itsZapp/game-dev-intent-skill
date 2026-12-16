@@ -117,6 +117,7 @@ Each heading is the main category. Each row is Term | Used for | Description.
 ## 05 — Shadows & ambient occlusion
 | Term | Used for | Description |
 |---|---|---|
+| Shadow Map Resolution | Shadow detail | Controls shadow depth texture sampling density. |
 | AO | Contact shading | Approximates ambient visibility loss. |
 | SSAO | Contact shading | Estimates AO from screen-space geometry. |
 | HBAO / HBAO+ | Ambient occlusion | Horizon-based AO techniques. |
@@ -140,6 +141,7 @@ Each heading is the main category. Each row is Term | Used for | Description.
 ## 06 — Anti-aliasing, upscaling & reconstruction
 | Term | Used for | Description |
 |---|---|---|
+| Temporal Stability | Visual consistency | Limits unwanted flicker and instability across frames. |
 | AA | Edge smoothing | Reduces sampling artifacts. |
 | SS / SSAA | Supersampling | Renders additional spatial samples and resolves them. |
 | MSAA | Geometry edge smoothing | Uses multiple coverage samples. |

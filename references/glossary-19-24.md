@@ -3,6 +3,7 @@
 ## 19 — Multiplayer, networking & distributed simulation
 | Term | Used for | Description |
 |---|---|---|
+| Server-Side Validation | Multiplayer integrity | Checks client requests against authoritative constraints. |
 | Client-Server Architecture | Multiplayer | Separates clients from server-side game services. |
 | P2P | Distributed multiplayer | Peers communicate directly or through relays. |
 | Dedicated Server | Hosting | Runs simulation independently of participating clients. |
@@ -133,6 +134,7 @@
 ## 23 — Profiling, testing & quality assurance
 | Term | Used for | Description |
 |---|---|---|
+| Memory Leak Detection | Reliability | Identifies allocations retained beyond their intended lifetime. |
 | CPU Profiling | Optimization | Measures CPU execution costs and workload distribution. |
 | GPU Profiling | Optimization | Measures GPU timing and utilization. |
 | Frame Capture | Analysis | Records graphics commands and resources for a frame. |
@@ -169,7 +171,7 @@
 | Crash Dump | Diagnosis | Captures process state associated with a crash. |
 | Performance Budget | Constraints | Defines allowable resource consumption. |
 
-## 24 — Technical art & artistic consistency (added category)
+## 24 — Technical art & artistic consistency
 | Term | Used for | Description |
 |---|---|---|
 | Art Direction | Visual identity | Establishes coherent visual goals and constraints. |
@@ -192,14 +194,3 @@
 | Technical Consistency | Quality | Maintains shared asset, rendering and performance conventions. |
 | Flat Shading | Faceted appearance | Uses constant face normals for a deliberate faceted look. |
 | Geometry-Based Foliage | Vegetation volume | Uses actual foliage meshes or cards instead of only ground textures. |
-| Shadow Map Resolution | Shadow detail | Controls shadow depth texture sampling density. |
-| Gravity | Physics | Acceleration field acting on simulated bodies. |
-| Physics Materials | Contact response | Configures friction and restitution behavior. |
-| Server-Side Validation | Multiplayer integrity | Checks client requests against authoritative constraints. |
-| Facial Rigging | Facial control | Builds controls for facial animation. |
-| Temporal Stability | Visual consistency | Limits unwanted flicker and instability across frames. |
-| Shader Optimization | Performance | Reduces shader cost without violating visual requirements. |
-| Overdraw Reduction | Performance | Reduces repeated shading of overlapping fragments. |
-| Occupancy Optimization | GPU performance | Balances register, memory and thread usage for useful parallelism. |
-| State Management | Gameplay consistency | Maintains and updates application or simulation state. |
-| Memory Leak Detection | Reliability | Identifies allocations retained beyond their intended lifetime. |

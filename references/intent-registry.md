@@ -46,12 +46,13 @@ Semantic examples, not exact-match triggers. Each leaf lists candidate glossary 
 - brushed metal → Anisotropy, Anisotropic Reflection
 
 ## 05 Shadows
-- add more shadows → Shadow Mapping, AO, Contact Shadows
+- add cast shadows → Shadow Mapping, RT Shadows; inspect light and caster settings
+- add local grounding → AO, Contact Shadows
 - objects look like they float → Contact Shadows, SSAO, GTAO; first verify placement and collision
 - darken corners → AO, SSAO, GTAO
 - detailed shadows → Virtual Shadow Maps (VSM), CSM, RT Shadows
 - soft shadows → PCF, PCSS, Area Lights, Penumbra
-- sharp shadows → Shadow Map Resolution, Umbra
+- shadows look pixelated → Shadow Map Resolution, Shadow Mapping
 - distant shadows disappear → CSM, Virtual Shadow Maps (VSM)
 - flickering shadows → Shadow Bias, Shadow Mapping, Temporal Stability
 - affordable shadows → CSM, Baked GI, CACAO, SSAO
@@ -81,7 +82,7 @@ Semantic examples, not exact-match triggers. Each leaf lists candidate glossary 
 - dirt/rust/scratches → Material Layering, Material Blending, Procedural Texturing
 
 ## 08 Textures
-- higher-quality textures → Texel Density, UDIM, BC7
+- blurry textures → Texel Density, Mipmapping, Anisotropic Filtering, Texture Streaming; inspect source and compression first
 - flat surface needs detail → Normal Mapping, Bump Mapping
 - surface needs actual depth → Displacement Mapping
 - apparent depth without silhouette change → POM, Normal Mapping
@@ -138,7 +139,7 @@ Semantic examples, not exact-match triggers. Each leaf lists candidate glossary 
 - consistent color across tools → OCIO, ACES, Linear Color Space
 
 ## 12 Animation
-- natural movement → Motion Matching, Blend Trees / Blend Spaces, Inertialization
+- natural movement → Blend Trees / Blend Spaces, Inertialization, Motion Matching; inspect timing and pose quality before requiring a database
 - foot sliding → Foot Locking, Stride Warping, Root Motion
 - uneven terrain → Foot IK, Full-Body IK
 - grab accurately → IK, Motion Warping
@@ -165,7 +166,7 @@ Semantic examples, not exact-match triggers. Each leaf lists candidate glossary 
 - fluid interactions → SPH, FLIP, Buoyancy
 - vehicle handling → Suspension Simulation, Friction, Rigid Body Dynamics
 - unstable physics → Fixed Timestep, Physics Substepping, Constraint Solver
-- floating objects → Buoyancy
+- objects should float in a fluid → Buoyancy
 - nearby interactions → Raycast, Spherecast, Trigger Volume
 - physics performance → Broad Phase, BVH, AABB
 
@@ -201,7 +202,8 @@ Semantic examples, not exact-match triggers. Each leaf lists candidate glossary 
 - more FPS → CPU Profiling, GPU Profiling, LOD, GPU Instancing
 - stutter → PSO Precaching, Shader Precompilation, Frame Pacing
 - many objects → GPU Instancing, ISM / HISM, MDI
-- invisible objects → Occlusion Culling, Frustum Culling
+- avoid rendering unseen geometry → Occlusion Culling, Frustum Culling
+- objects disappear unexpectedly → Frame Capture, Frustum Culling, Occlusion Culling; inspect bounds and visibility flags before changing settings
 - CPU overhead → Draw Call Batching, Job System, GPU-Driven Rendering
 - GPU overhead → VRS, Shader Optimization, DRS
 - VRAM → Texture Streaming, Resource Aliasing, VRAM Budgeting
@@ -223,7 +225,7 @@ Semantic examples, not exact-match triggers. Each leaf lists candidate glossary 
 - custom ray effects → Ray Query, Ray Generation Shader, Closest-Hit Shader, Any-Hit Shader, SBT
 
 ## 18 Gameplay and AI
-- intelligent NPCs → Behavior Trees, GOAP, Utility AI
+- NPCs should adapt choices → Behavior Trees, GOAP, Utility AI; define the observable decision first
 - NPC memory → Blackboard, State Management
 - enemies navigate → NavMesh, A*, EQS
 - crowds → Crowd Simulation, RVO, ORCA, Flow Fields
@@ -240,7 +242,8 @@ Semantic examples, not exact-match triggers. Each leaf lists candidate glossary 
 - add multiplayer → Client-Server Architecture, Replication, RPC
 - friends host → Listen Server, P2P
 - cheating prevention → Server Authority, Server-Side Validation
-- smooth remote movement → Snapshot Interpolation, Client-Side Prediction
+- smooth remote movement → Snapshot Interpolation, Update Rate; inspect packet arrival and animation
+- my own movement responds late online → Input Latency, Client-Side Prediction, Server Reconciliation
 - delay → Client-Side Prediction, Rollback Netcode, Lag Compensation
 - rubberbanding → Server Reconciliation, State Synchronization
 - bandwidth → Delta Compression, Quantization, Interest Management
@@ -309,14 +312,86 @@ Semantic examples, not exact-match triggers. Each leaf lists candidate glossary 
 - looks generic or AI-generated → Art Direction, Shape Language, Material Consistency, Reference Matching
 - preserve style → Visual Style Constraints, Reference Matching
 - recognizable characters → Silhouette Design, Shape Language
-- empty environment → Environmental Composition, Asset Distribution
+- empty environment → Environmental Composition, Negative Space, Asset Distribution; preserve intentional breathing room
 - inconsistent assets → Texel Density, Material Consistency, Scale Consistency
 - visual clutter → Visual Hierarchy, Contrast Control, Detail Distribution
 - character separation → Rim Lighting, Silhouette Design, Color Contrast
 - handmade appearance → Controlled Asymmetry, Procedural Variation
 - polished low-poly → Weighted Normals, Beveling, Stylized PBR
-- living world → Secondary Animation, Event-Driven VFX, Spatial Audio
+- living world → Secondary Animation, Event-Driven VFX, Spatial Audio, NPC Routines, Environmental Cues
 - professional cohesion → Art Direction, Visual Hierarchy, Technical Consistency
+
+## 25 — Game feel
+- hits lack punch → Hit Stop
+- jump just before landing gets lost → Input Buffering
+- jump right after the edge fails → Coyote Time
+- impacts need a visible jolt → Screen Shake
+
+## 26 — Player movement
+- takes too long to get going → Acceleration Curves
+- keeps sliding after release → Deceleration
+- cannot steer a jump → Air Control
+- bounces down slopes → Ground Snapping
+
+## 27 — Camera systems
+- camera follows too slowly → Camera Damping
+- cannot see where I am going → Look Ahead
+- camera passes through walls → Camera Collision
+- third person camera needs a flexible boom → Spring Arm
+
+## 28 — Interaction design
+- players miss usable handles → Affordance
+- can pick things up from too far → Interaction Radius
+- same button should open or pick up → Contextual Interaction
+- choices need consequences → Feedback Loops
+
+## 29 — Level design
+- test the route before making art → Greyboxing
+- players cannot see the next room → Sightlines
+- every corridor looks alike → Landmarks
+- main route gets lost → Critical Path
+- hard to understand the layout → Spatial Readability
+
+## 30 — Game design
+- what keeps players playing → Core Gameplay Loop
+- features feel unrelated → Gameplay Pillars
+- let players invent solutions → Emergent Gameplay
+- villagers stand around all day → NPC Routines
+
+## 31 — Progression and economy
+- where does gold enter play → Resource Faucets
+- gold piles up forever → Resource Sinks
+- later levels take forever → Progression Curves
+- too long between rewards → Reward Schedules
+
+## 32 — Player experience
+- too much to remember at once → Cognitive Load
+- players overlook settings → Discoverability
+- new players are lost → Onboarding
+- sudden difficulty spike → Difficulty Curves
+
+## 33 — Animation principles
+- swing starts without warning → Anticipation
+- everything stops at once → Follow Through
+- bounce feels rigid → Squash and Stretch
+- poses barely read → Exaggeration
+
+## 34 — Visual composition
+- everything blends in grayscale → Value Structure
+- nowhere to look → Focal Points
+- need breathing room → Negative Space
+- draw the eye toward the exit → Leading Lines
+
+## 35 — Environmental storytelling
+- room feels unoccupied → Set Dressing
+- show what happened without dialogue → Visual Narrative
+- props look randomly sprinkled → Prop Clustering
+- hint that someone was here → Environmental Cues
+
+## 36 — Procedural design
+- never place doors behind furniture → Constraint-Based Generation
+- recreate this generated map → Seed Management
+- random rooms sometimes unreachable → Spatial Validation
 
 ## Context examples (conditional, never blanket rules)
 - Static low-poly room: consider Baked GI, Lightmaps, SSAO if available. Preserve faceting; do not assume low-end hardware.

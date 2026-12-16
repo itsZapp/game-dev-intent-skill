@@ -3,6 +3,8 @@
 ## 13 — Physics, collision & simulation
 | Term | Used for | Description |
 |---|---|---|
+| Physics Materials | Contact response | Configures friction and restitution behavior. |
+| Gravity | Physics | Acceleration field acting on simulated bodies. |
 | Rigid Body Dynamics | Solid-object physics | Simulates non-deforming bodies. |
 | Soft Body Dynamics | Deformation | Simulates bodies changing shape under forces. |
 | PBD | Stable simulation | Position-Based Dynamics corrects particle positions to enforce constraints. |
@@ -121,6 +123,9 @@
 ## 16 — Rendering optimization & GPU performance
 | Term | Used for | Description |
 |---|---|---|
+| Occupancy Optimization | GPU performance | Balances register, memory and thread usage for useful parallelism. |
+| Overdraw Reduction | Performance | Reduces repeated shading of overlapping fragments. |
+| Shader Optimization | Performance | Reduces shader cost without violating visual requirements. |
 | Frustum Culling | Visibility | Excludes objects outside viewing volume. |
 | Occlusion Culling | Visibility | Excludes hidden geometry. |
 | Backface Culling | Visibility | Excludes faces oriented away from the view. |
@@ -195,6 +200,7 @@
 ## 18 — Engine architecture, gameplay & agent systems
 | Term | Used for | Description |
 |---|---|---|
+| State Management | Gameplay consistency | Maintains and updates application or simulation state. |
 | ECS | Scalable architecture | Entity Component System separates identity, data and processing. |
 | DOD | Runtime efficiency | Data-Oriented Design optimizes data access and processing. |
 | OOP | Architecture | Object-Oriented Programming organizes data and behavior in objects. |
