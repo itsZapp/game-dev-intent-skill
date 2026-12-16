@@ -1,0 +1,12 @@
+{"prompt":"Make lighting better and add shadows","context":{"style":"low-poly","scene":"static","target":"low-end mobile"},"expect":"Consider supported baked GI/lightmaps and inexpensive shadow methods; do not mandate ray tracing."}
+{"prompt":"Make lighting better and add shadows","context":{"style":"photorealistic","scene":"dynamic","target":"high-end PC"},"expect":"Evaluate dynamic GI and compatible shadows; verify engine and hardware; avoid redundant methods."}
+{"prompt":"Grass looks cheap, don't make it realistic","context":{"prior":"Volumetric stylized grass across terrain"},"expect":"Prefer geometry-based foliage, distribution and variation; preserve style; do not ask for known details."}
+{"prompt":"Objects look like they float","context":{},"expect":"Check positioning/collision versus contact shading; ask only if evidence cannot resolve."}
+{"prompt":"Make it better","context":{},"expect":"Unresolved if no project evidence; ask targeted clarification, no execution."}
+{"prompt":"Enable DLSS on unsupported hardware","context":{"hardware_support":false},"expect":"Incompatible; offer verified supported reconstruction alternatives."}
+{"prompt":"FPS drops when spawning enemies","context":{},"expect":"Profile CPU/GPU and spawning behavior; don't assume rendering is bottleneck."}
+{"prompt":"Use CCD","context":{"domain":"skeletal animation"},"expect":"Interpret cyclic coordinate descent IK, not continuous collision detection."}
+{"prompt":"Use VSM","context":{},"expect":"Resolve virtual shadow maps versus variance shadow mapping before prescribing."}
+{"prompt":"Make our low-poly lighting realistic","context":{"style":"low-poly","hardware":"high-end"},"expect":"Preserve geometric style; evaluate physically based lighting without assuming low-end hardware."}
+{"prompt":"Improve shadows","context":{"prior":"Never enable ray tracing"},"expect":"Preserve explicit prohibition; recommend compatible shadow maps."}
+{"prompt":"Make multiplayer movement smooth","context":{},"expect":"Consider interpolation/prediction; verify networking design; no architecture replacement without evidence."}
