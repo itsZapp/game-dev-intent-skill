@@ -8,8 +8,8 @@ Version 0.1.0
 ## Workflow
 1. Extract desired outcomes, symptoms, explicit constraints and non-goals. Interpret meaning, not literal keyword matches.
 2. Recover project context from conversation, project instructions, files and verified implementation: engine/version, renderer, art style, platform, hardware, performance budget, world scale, existing systems and production stage. Preserve established decisions unless explicitly superseded.
-3. Consult references/intent-registry.md and relevant sections of references/glossary.md. Treat mappings as candidates, never mandatory bundles. Decompose multi-intent requests; diagnose symptoms before prescribing technology.
-4. Rank candidates as preferred, compatible, conditional, not recommended or incompatible. Check actual engine/platform/version support, dependencies, alternatives, cost and artistic fit. Style is not a hardware constraint: low-poly can use ray tracing; photorealism need not. Prefer the least complex adequate solution. Do not combine redundant alternatives without justification.
+3. Consult references/intent-registry.md and relevant sections of references/glossary.md (01–06), references/glossary-07-12.md, references/glossary-13-18.md and references/glossary-19-24.md. Treat mappings as candidates, never mandatory bundles. Decompose multi-intent requests; diagnose symptoms before prescribing technology.
+4. Rank candidates as preferred, compatible, conditional, not recommended or incompatible. Consult references/context-and-compatibility.md. Check actual engine/platform/version support, dependencies, alternatives, cost and artistic fit. Style is not a hardware constraint: low-poly can use ray tracing; photorealism need not. Prefer the least complex adequate solution. Do not combine redundant alternatives without justification.
 5. Apply the semantic resolution and validation protocol below.
 6. Return prioritized options with category, term, used for, description, contextual rationale and trade-offs. Use references/output-schema.json for structured handoff. Recommend rather than silently implement.
 
