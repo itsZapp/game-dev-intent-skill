@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Technical intent recommendation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "intent",
+    "resolution",
+    "context",
+    "assumptions",
+    "recommendations",
+    "execution_allowed"
+  ],
+  "properties": {
+    "intent": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "resolution": {
+      "enum": [
+        "confirmed",
+        "strongly_inferred",
+        "ambiguous",
+        "unresolved",
+        "incompatible",
+        "unsupported"
+      ]
+    },
+    "context": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "fact",
+          "evidence"
+        ],
+        "properties": {
+          "fact": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "term",
+          "used_for",
+          "description",
+          "suitability",
+          "rationale",
+          "prerequisites",
+          "tradeoffs",
+          "verification",
+          "origin"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          },
+          "used_for": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "suitability": {
+            "enum": [
+              "preferred",
+              "compatible",
+              "conditional",
+              "not_recommended",
+              "incompatible"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tradeoffs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verification": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "origin": {
+            "enum": [
+              "glossary",
+              "external_verified",
+              "external_unverified"
+            ]
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "origin": {
+                  "const": "external_verified"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "source"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "clarification": {
+      "type": "string"
+    },
+    "execution_allowed": {
+      "const": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "resolution": {
+            "const": "unresolved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "clarification"
+        ]
+      }
+    }
+  ]
+}
