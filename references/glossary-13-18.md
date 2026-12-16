@@ -162,7 +162,6 @@
 | Tile-Based Rendering | Mobile efficiency | Processes screen tiles to reduce memory traffic. |
 | Resource Aliasing | Memory efficiency | Shares allocations across nonoverlapping resource lifetimes. |
 | VRAM Budgeting | Memory stability | Controls graphics allocations against available memory. |
-| DRS | Performance adaptation | Changes internal resolution to meet workload targets. |
 | Frame Pacing | Smoothness | Maintains consistent presentation intervals. |
 | Frame-Time Budget | Performance | Defines available time per frame. |
 ## 17 — Hardware acceleration & ray-tracing internals
