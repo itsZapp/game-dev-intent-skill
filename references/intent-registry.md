@@ -2,7 +2,7 @@
 Semantic examples, not exact-match triggers. Each leaf lists candidate glossary terms, not instructions to enable them together. Resolve ambiguity, verify current project constraints and select appropriate alternatives. Cross-category links are intentional. Read the glossary definitions before recommending a term.
 
 ## 01 Rendering
-- improve visual realism / lighting looks fake → PBR, GI, Hybrid Rendering, RT, PT
+- improve visual realism / lighting looks fake → PBR, GI, Hybrid Rendering, RT (Ray Tracing), PT (Path Tracing)
 - preserve cartoon or drawn style → NPR, Cel Shading, Stylized PBR
 - many lights → Clustered Rendering, Forward+, Deferred Rendering
 - transparency sorting artifacts → OIT, Alpha Blending
